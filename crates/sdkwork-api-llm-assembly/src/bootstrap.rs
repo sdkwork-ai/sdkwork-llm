@@ -72,7 +72,13 @@ fn contribution_from(
         router,
         combined_route_manifest(),
         openapi_documents()?,
-        Vec::new(),
+        // The router merges the backend surface, whose handlers read
+        // `LlmBackendRequestContext` and fail closed with
+        // `missing_backend_request_context` when it is absent. Registering no
+        // injectors answered every `/backend/v3/api/...` route with
+        // "authenticated backend request context is required" for a valid
+        // operator session.
+        sdkwork_routes_llm_backend_api::llm_backend_api_domain_context_injectors(),
         readiness_check,
     )
 }

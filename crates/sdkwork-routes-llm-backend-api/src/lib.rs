@@ -18,9 +18,9 @@ pub use http_route_manifest::backend_route_manifest;
 pub use routes::{build_router_with_backend_api, build_router_with_shared_backend_api};
 pub use sdkwork_llm_contract::{LlmBackendApi, LlmBackendRequestContext, ProblemDetails};
 pub use web_bootstrap::{
-    llm_backend_api_prefixes, llm_backend_api_public_path_prefixes,
-    wrap_router_with_iam_database_web_framework, wrap_router_with_web_framework,
-    wrap_router_with_web_framework_from_env,
+    llm_backend_api_domain_context_injectors, llm_backend_api_prefixes,
+    llm_backend_api_public_path_prefixes, wrap_router_with_iam_database_web_framework,
+    wrap_router_with_web_framework, wrap_router_with_web_framework_from_env,
 };
 
 pub fn gateway_route_manifest() -> HttpRouteManifest {

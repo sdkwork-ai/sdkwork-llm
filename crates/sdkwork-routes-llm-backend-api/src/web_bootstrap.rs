@@ -46,6 +46,20 @@ fn memory_backend_context_from_web_request(
     })
 }
 
+/// Domain context injectors registered by hosts that mount the LLM
+/// backend-API router.
+///
+/// A host that merges [`crate::build_router_with_shared_backend_api`] into its
+/// own Web Framework layer MUST install these injectors as well. The backend
+/// handlers take `Option<Extension<LlmBackendRequestContext>>` and fail closed
+/// with `missing_backend_request_context` when the extension is absent, so an
+/// assembly that registers no injectors answers every `/backend/v3/api/...`
+/// route with "authenticated backend request context is required" for a valid
+/// operator session.
+pub fn llm_backend_api_domain_context_injectors() -> Vec<Arc<dyn DomainContextInjector>> {
+    vec![Arc::new(MemoryBackendContextInjector)]
+}
+
 pub fn wrap_router_with_web_framework(
     resolver: DefaultWebRequestContextResolver,
     router: Router,
