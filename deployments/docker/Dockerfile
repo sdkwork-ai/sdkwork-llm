@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 WORKDIR /app
 COPY --from=builder /src/target/release/sdkwork-llm-standalone-gateway /usr/local/bin/sdkwork-llm-standalone-gateway
 COPY --from=builder /src/database /app/database
+COPY --from=builder /src/etc/oem /app/etc/oem
 ENV SDKWORK_LLM_APP_ROOT=/app
 ENV SDKWORK_LLM_ENVIRONMENT=production
 ENV SDKWORK_LLM_CONFIG_PROFILE=production
