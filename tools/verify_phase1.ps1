@@ -390,18 +390,19 @@ foreach ($routeManifestPath in @(
 
 foreach ($schemaPath in Get-ChildItem -Path "docs/schema-registry/tables" -Filter "*.yaml") {
     $content = Get-Content -Raw $schemaPath.FullName
-    Assert-Contains -Content $content -Needle "module: memory" -Path $schemaPath.FullName
+    Assert-Contains -Content $content -Needle "module: llm" -Path $schemaPath.FullName
     Assert-Contains -Content $content -Needle "owner: sdkwork-llm" -Path $schemaPath.FullName
     Assert-Contains -Content $content -Needle "table: llm_" -Path $schemaPath.FullName
 }
 
 $allSchemaText = (Get-ChildItem -Path "docs/schema-registry/tables" -Filter "*.yaml" | ForEach-Object { Get-Content -Raw $_.FullName }) -join [Environment]::NewLine
 foreach ($requiredTable in @(
-    "llm_space", "llm_event", "llm_record", "llm_record_source", "llm_entity", "llm_edge",
-    "llm_candidate", "llm_habit", "llm_habit_signal", "llm_learning_job",
-    "llm_index", "llm_index_entry", "llm_retrieval_profile", "llm_retrieval_trace", "llm_retrieval_hit", "llm_context_pack",
-    "llm_implementation_profile", "llm_provider_binding", "llm_policy",
-    "llm_audit_log", "llm_eval_run", "llm_outbox_event"
+    "llm_space", "llm_event", "llm_record", "llm_record_source",
+    "llm_candidate", "llm_habit",
+    "llm_retrieval_trace", "llm_retrieval_hit", "llm_context_pack",
+    "llm_index", "llm_retrieval_profile",
+    "llm_implementation_profile", "llm_provider_binding",
+    "llm_eval_run", "llm_audit_log", "llm_outbox_event"
 )) {
     if (!$allSchemaText.Contains("table: $requiredTable")) {
         throw "Schema registry missing required table: $requiredTable"

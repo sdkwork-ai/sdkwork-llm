@@ -1,8 +1,8 @@
-module: memory
+module: llm
 owner: sdkwork-llm
 domain: intelligence
-bounded_context: memory-core
-description: Canonical memory spaces, events, records, sources, entities, and edges. These tables are the durable source of truth for embedding-optional memory.
+bounded_context: llm-core
+description: Canonical LLM spaces, events, records, and record sources. These tables are the durable source of truth for embedding-optional LLM state.
 tables:
   - table: llm_space
     domain: intelligence
@@ -134,57 +134,6 @@ tables:
       - { name: uk_llm_record_source_uuid, unique: true, columns: [tenant_id, uuid] }
       - { name: uk_llm_record_source_pair, unique: true, columns: [tenant_id, memory_id, event_id, source_role] }
       - { name: idx_llm_record_source_event, columns: [tenant_id, event_id] }
-  - table: llm_entity
-    domain: intelligence
-    profile: dictionary_entity
-    compliance_level: L2
-    system_of_record: true
-    description: Entity dictionary used by graph, dictionary, and deterministic retrieval without requiring embeddings.
-    columns:
-      - { name: id, type: bigint, constraints: [primary_key, snowflake] }
-      - { name: uuid, type: varchar(64), constraints: [required, public_id] }
-      - { name: tenant_id, type: bigint, constraints: [required] }
-      - { name: space_id, type: bigint, constraints: [required], references: llm_space.id }
-      - { name: entity_type, type: varchar(64), constraints: [required] }
-      - { name: canonical_name, type: varchar(256), constraints: [required] }
-      - { name: aliases_json, type: json, nullable: true }
-      - { name: attributes_json, type: json, nullable: true }
-      - { name: status, type: varchar(32), constraints: ["enum: [active, merged, deleted]"] }
-      - { name: created_at, type: timestamp, constraints: [required] }
-      - { name: updated_at, type: timestamp, constraints: [required] }
-      - { name: version, type: bigint, constraints: [required, "min: 0"] }
-    indexes:
-      - { name: uk_llm_entity_uuid, unique: true, columns: [tenant_id, uuid] }
-      - { name: uk_llm_entity_name, unique: true, columns: [tenant_id, space_id, entity_type, canonical_name] }
-      - { name: idx_llm_entity_type_status, columns: [tenant_id, space_id, entity_type, status] }
-  - table: llm_edge
-    domain: intelligence
-    profile: relation_entity
-    compliance_level: L2
-    system_of_record: true
-    description: Relationship edge between entities or memories for graph-temporal retrieval.
-    columns:
-      - { name: id, type: bigint, constraints: [primary_key, snowflake] }
-      - { name: uuid, type: varchar(64), constraints: [required, public_id] }
-      - { name: tenant_id, type: bigint, constraints: [required] }
-      - { name: space_id, type: bigint, constraints: [required], references: llm_space.id }
-      - { name: source_entity_id, type: bigint, constraints: [required], references: llm_entity.id }
-      - { name: target_entity_id, type: bigint, constraints: [required], references: llm_entity.id }
-      - { name: relation_type, type: varchar(64), constraints: [required] }
-      - { name: weight, type: decimal(8,4), nullable: true }
-      - { name: source_memory_id, type: bigint, nullable: true, references: llm_record.id }
-      - { name: valid_from, type: timestamp, nullable: true }
-      - { name: valid_to, type: timestamp, nullable: true }
-      - { name: status, type: varchar(32), constraints: ["enum: [active, inactive, deleted]"] }
-      - { name: metadata_json, type: json, nullable: true }
-      - { name: created_at, type: timestamp, constraints: [required] }
-      - { name: updated_at, type: timestamp, constraints: [required] }
-      - { name: version, type: bigint, constraints: [required, "min: 0"] }
-    indexes:
-      - { name: uk_llm_edge_uuid, unique: true, columns: [tenant_id, uuid] }
-      - { name: idx_llm_edge_source, columns: [tenant_id, space_id, source_entity_id, relation_type, status] }
-      - { name: idx_llm_edge_target, columns: [tenant_id, space_id, target_entity_id, relation_type, status] }
-      - { name: idx_llm_edge_validity, columns: [tenant_id, valid_from, valid_to] }
 serialization:
   int64: string
   decimal: string

@@ -1,6 +1,6 @@
 # SDKWork LLM Schema Registry
 
-Memory database contracts are defined here before migrations or ORM entities are created.
+LLM database contracts are defined here before migrations or ORM entities are created.
 
 Rules:
 

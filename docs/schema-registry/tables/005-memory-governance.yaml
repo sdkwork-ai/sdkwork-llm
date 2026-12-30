@@ -1,8 +1,8 @@
-module: memory
+module: llm
 owner: sdkwork-llm
 domain: intelligence
-bounded_context: memory-governance
-description: Audit, evaluation, and outbox contracts for governed memory operations.
+bounded_context: llm-governance
+description: Audit, evaluation, and outbox contracts for governed LLM operations.
 tables:
   - table: llm_audit_log
     profile: audit_log

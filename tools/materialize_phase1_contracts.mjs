@@ -1010,8 +1010,8 @@ Rules:
   writeText("docs/schema-registry/tables/001-llm-core.yaml", `module: memory
 owner: sdkwork-llm
 domain: intelligence
-bounded_context: memory-core
-description: Canonical memory spaces, events, records, sources, entities, and edges. These tables are the durable source of truth for embedding-optional memory.
+bounded_context: llm-core
+description: Canonical LLM spaces, events, records, and record sources. These tables are the durable source of truth for embedding-optional LLM state.
 tables:
   - table: llm_space
     domain: intelligence
@@ -1143,57 +1143,6 @@ tables:
       - { name: uk_llm_record_source_uuid, unique: true, columns: [tenant_id, uuid] }
       - { name: uk_llm_record_source_pair, unique: true, columns: [tenant_id, record_id, event_id, source_role] }
       - { name: idx_llm_record_source_event, columns: [tenant_id, event_id] }
-  - table: llm_entity
-    domain: intelligence
-    profile: dictionary_entity
-    compliance_level: L2
-    system_of_record: true
-    description: Entity dictionary used by graph, dictionary, and deterministic retrieval without requiring embeddings.
-    columns:
-      - { name: id, type: bigint, constraints: [primary_key, snowflake] }
-      - { name: uuid, type: varchar(64), constraints: [required, public_id] }
-      - { name: tenant_id, type: bigint, constraints: [required] }
-      - { name: space_id, type: bigint, constraints: [required], references: llm_space.id }
-      - { name: entity_type, type: varchar(64), constraints: [required] }
-      - { name: canonical_name, type: varchar(256), constraints: [required] }
-      - { name: aliases_json, type: json, nullable: true }
-      - { name: attributes_json, type: json, nullable: true }
-      - { name: status, type: varchar(32), constraints: ["enum: [active, merged, deleted]"] }
-      - { name: created_at, type: timestamp, constraints: [required] }
-      - { name: updated_at, type: timestamp, constraints: [required] }
-      - { name: version, type: bigint, constraints: [required, "min: 0"] }
-    indexes:
-      - { name: uk_llm_entity_uuid, unique: true, columns: [tenant_id, uuid] }
-      - { name: uk_llm_entity_name, unique: true, columns: [tenant_id, space_id, entity_type, canonical_name] }
-      - { name: idx_llm_entity_type_status, columns: [tenant_id, space_id, entity_type, status] }
-  - table: llm_edge
-    domain: intelligence
-    profile: relation_entity
-    compliance_level: L2
-    system_of_record: true
-    description: Relationship edge between entities or memories for graph-temporal retrieval.
-    columns:
-      - { name: id, type: bigint, constraints: [primary_key, snowflake] }
-      - { name: uuid, type: varchar(64), constraints: [required, public_id] }
-      - { name: tenant_id, type: bigint, constraints: [required] }
-      - { name: space_id, type: bigint, constraints: [required], references: llm_space.id }
-      - { name: source_entity_id, type: bigint, constraints: [required], references: llm_entity.id }
-      - { name: target_entity_id, type: bigint, constraints: [required], references: llm_entity.id }
-      - { name: relation_type, type: varchar(64), constraints: [required] }
-      - { name: weight, type: decimal(8,4), nullable: true }
-      - { name: source_record_id, type: bigint, nullable: true, references: llm_record.id }
-      - { name: valid_from, type: timestamp, nullable: true }
-      - { name: valid_to, type: timestamp, nullable: true }
-      - { name: status, type: varchar(32), constraints: ["enum: [active, inactive, deleted]"] }
-      - { name: metadata_json, type: json, nullable: true }
-      - { name: created_at, type: timestamp, constraints: [required] }
-      - { name: updated_at, type: timestamp, constraints: [required] }
-      - { name: version, type: bigint, constraints: [required, "min: 0"] }
-    indexes:
-      - { name: uk_llm_edge_uuid, unique: true, columns: [tenant_id, uuid] }
-      - { name: idx_llm_edge_source, columns: [tenant_id, space_id, source_entity_id, relation_type, status] }
-      - { name: idx_llm_edge_target, columns: [tenant_id, space_id, target_entity_id, relation_type, status] }
-      - { name: idx_llm_edge_validity, columns: [tenant_id, valid_from, valid_to] }
 serialization:
   int64: string
   decimal: string
@@ -1203,8 +1152,8 @@ serialization:
   writeText("docs/schema-registry/tables/002-llm-learning.yaml", `module: memory
 owner: sdkwork-llm
 domain: intelligence
-bounded_context: memory-learning
-description: Self-learning candidates, habit lifecycle, evidence signals, and learning jobs.
+bounded_context: llm-learning
+description: Reviewable candidates and habit lifecycle state for LLM learning.
 tables:
   - table: llm_candidate
     profile: core_entity
@@ -1266,59 +1215,13 @@ tables:
       - { name: uk_llm_habit_uuid, unique: true, columns: [tenant_id, uuid] }
       - { name: uk_llm_habit_key, unique: true, columns: [tenant_id, space_id, user_id, habit_key] }
       - { name: idx_llm_habit_stage, columns: [tenant_id, space_id, stage, confidence, updated_at] }
-  - table: llm_habit_signal
-    profile: event_log
-    compliance_level: L2
-    system_of_record: true
-    description: Evidence signal attached to habit scoring and promotion/decay decisions.
-    columns:
-      - { name: id, type: bigint, constraints: [primary_key, snowflake] }
-      - { name: uuid, type: varchar(64), constraints: [required, public_id] }
-      - { name: tenant_id, type: bigint, constraints: [required] }
-      - { name: habit_id, type: bigint, constraints: [required], references: llm_habit.id }
-      - { name: event_id, type: bigint, nullable: true, references: llm_event.id }
-      - { name: signal_type, type: varchar(64), constraints: [required] }
-      - { name: signal_strength, type: decimal(5,4), constraints: ["range: 0..1"] }
-      - { name: observed_at, type: timestamp, constraints: [required] }
-      - { name: payload_json, type: json, nullable: true }
-      - { name: created_at, type: timestamp, constraints: [required] }
-    indexes:
-      - { name: uk_llm_habit_signal_uuid, unique: true, columns: [tenant_id, uuid] }
-      - { name: idx_llm_habit_signal_habit, columns: [tenant_id, habit_id, observed_at] }
-      - { name: idx_llm_habit_signal_event, columns: [tenant_id, event_id] }
-  - table: llm_learning_job
-    profile: event_log
-    compliance_level: L2
-    system_of_record: true
-    description: Asynchronous extraction, consolidation, habit scoring, and review materialization job.
-    columns:
-      - { name: id, type: bigint, constraints: [primary_key, snowflake] }
-      - { name: uuid, type: varchar(64), constraints: [required, public_id] }
-      - { name: tenant_id, type: bigint, constraints: [required] }
-      - { name: space_id, type: bigint, nullable: true, references: llm_space.id }
-      - { name: job_type, type: varchar(64), constraints: ["enum: [extract, consolidate, habit_score, index_sync, retention, migration]"] }
-      - { name: state, type: varchar(32), constraints: ["enum: [queued, running, succeeded, failed, cancelled]"] }
-      - { name: priority, type: int32, constraints: [required] }
-      - { name: idempotency_key, type: varchar(128), nullable: true }
-      - { name: input_json, type: json, nullable: true }
-      - { name: result_json, type: json, nullable: true }
-      - { name: error_json, type: json, nullable: true }
-      - { name: started_at, type: timestamp, nullable: true }
-      - { name: finished_at, type: timestamp, nullable: true }
-      - { name: created_at, type: timestamp, constraints: [required] }
-      - { name: updated_at, type: timestamp, constraints: [required] }
-      - { name: version, type: bigint, constraints: [required, "min: 0"] }
-    indexes:
-      - { name: uk_llm_learning_job_uuid, unique: true, columns: [tenant_id, uuid] }
-      - { name: uk_llm_learning_job_idempotency, unique: true, columns: [tenant_id, job_type, idempotency_key], predicate: "idempotency_key IS NOT NULL" }
-      - { name: idx_llm_learning_job_state, columns: [tenant_id, job_type, state, priority, created_at] }
 serialization: { int64: string, decimal: string, time: iso8601_utc }
 `);
 
   writeText("docs/schema-registry/tables/003-llm-retrieval.yaml", `module: memory
 owner: sdkwork-llm
 domain: intelligence
-bounded_context: memory-retrieval
+bounded_context: llm-retrieval
 description: Derived indexes, retrieval profiles, traces, hits, and context packs. Embedding/vector state is optional and represented as one index kind among many.
 tables:
   - table: llm_index
@@ -1346,27 +1249,6 @@ tables:
       - { name: uk_llm_index_uuid, unique: true, columns: [tenant_id, uuid] }
       - { name: uk_llm_index_kind_space, unique: true, columns: [tenant_id, space_id, index_kind, schema_version] }
       - { name: idx_llm_index_status, columns: [tenant_id, space_id, index_kind, status] }
-  - table: llm_index_entry
-    profile: projection
-    compliance_level: L2
-    system_of_record: false
-    description: Provider-neutral pointer to derived index state; vector payloads may be externalized while canonical memory stays in llm_record.
-    columns:
-      - { name: id, type: bigint, constraints: [primary_key, snowflake] }
-      - { name: uuid, type: varchar(64), constraints: [required, public_id] }
-      - { name: tenant_id, type: bigint, constraints: [required] }
-      - { name: index_id, type: bigint, constraints: [required], references: llm_index.id }
-      - { name: record_id, type: bigint, nullable: true, references: llm_record.id }
-      - { name: event_id, type: bigint, nullable: true, references: llm_event.id }
-      - { name: entry_kind, type: varchar(32), constraints: ["enum: [memory, event, entity, edge, file_line, external_ref]"] }
-      - { name: entry_hash, type: varchar(128), constraints: [required] }
-      - { name: external_ref, type: varchar(512), nullable: true }
-      - { name: payload_json, type: json, nullable: true }
-      - { name: indexed_at, type: timestamp, constraints: [required] }
-    indexes:
-      - { name: uk_llm_index_entry_uuid, unique: true, columns: [tenant_id, uuid] }
-      - { name: uk_llm_index_entry_memory, unique: true, columns: [tenant_id, index_id, record_id, entry_kind], predicate: "record_id IS NOT NULL" }
-      - { name: idx_llm_index_entry_hash, columns: [tenant_id, index_id, entry_hash] }
   - table: llm_retrieval_profile
     profile: dictionary_entity
     compliance_level: L2
@@ -1463,8 +1345,8 @@ serialization: { int64: string, decimal: string, time: iso8601_utc }
   writeText("docs/schema-registry/tables/004-llm-provider.yaml", `module: memory
 owner: sdkwork-llm
 domain: intelligence
-bounded_context: memory-provider-policy
-description: Implementation profiles, provider bindings, and policy definitions for provider-switchable memory.
+bounded_context: llm-provider-policy
+description: Implementation profiles and provider bindings for provider-switchable LLM.
 tables:
   - table: llm_implementation_profile
     profile: dictionary_entity
@@ -1514,34 +1396,14 @@ tables:
       - { name: uk_llm_provider_binding_uuid, unique: true, columns: [tenant_id, uuid] }
       - { name: uk_llm_provider_binding_code, unique: true, columns: [tenant_id, provider_kind, provider_code] }
       - { name: idx_llm_provider_binding_health, columns: [tenant_id, provider_kind, health_state, updated_at] }
-  - table: llm_policy
-    profile: dictionary_entity
-    compliance_level: L3
-    system_of_record: true
-    description: Retention, privacy, review, learning, retrieval, and provider governance policy.
-    columns:
-      - { name: id, type: bigint, constraints: [primary_key, snowflake] }
-      - { name: uuid, type: varchar(64), constraints: [required, public_id] }
-      - { name: tenant_id, type: bigint, constraints: [required] }
-      - { name: policy_type, type: varchar(64), constraints: ["enum: [retention, privacy, review, learning, retrieval, provider, export, deletion]"] }
-      - { name: scope, type: varchar(32), constraints: ["enum: [tenant, organization, user, space, app, agent, global]"] }
-      - { name: scope_ref, type: varchar(128), nullable: true }
-      - { name: status, type: varchar(32), constraints: ["enum: [active, disabled, deleted]"] }
-      - { name: policy_json, type: json, constraints: [required] }
-      - { name: created_at, type: timestamp, constraints: [required] }
-      - { name: updated_at, type: timestamp, constraints: [required] }
-      - { name: version, type: bigint, constraints: [required, "min: 0"] }
-    indexes:
-      - { name: uk_llm_policy_uuid, unique: true, columns: [tenant_id, uuid] }
-      - { name: idx_llm_policy_type_scope, columns: [tenant_id, policy_type, scope, status] }
 serialization: { int64: string, decimal: string, time: iso8601_utc }
 `);
 
   writeText("docs/schema-registry/tables/005-llm-governance.yaml", `module: memory
 owner: sdkwork-llm
 domain: intelligence
-bounded_context: memory-governance
-description: Audit, evaluation, and outbox contracts for governed memory operations.
+bounded_context: llm-governance
+description: Audit, evaluation, and outbox contracts for governed LLM operations.
 tables:
   - table: llm_audit_log
     profile: audit_log
@@ -3407,18 +3269,19 @@ foreach ($routeManifestPath in @(
 
 foreach ($schemaPath in Get-ChildItem -Path "docs/schema-registry/tables" -Filter "*.yaml") {
     $content = Get-Content -Raw $schemaPath.FullName
-    Assert-Contains -Content $content -Needle "module: memory" -Path $schemaPath.FullName
+    Assert-Contains -Content $content -Needle "module: llm" -Path $schemaPath.FullName
     Assert-Contains -Content $content -Needle "owner: sdkwork-llm" -Path $schemaPath.FullName
     Assert-Contains -Content $content -Needle "table: llm_" -Path $schemaPath.FullName
 }
 
 $allSchemaText = (Get-ChildItem -Path "docs/schema-registry/tables" -Filter "*.yaml" | ForEach-Object { Get-Content -Raw $_.FullName }) -join [Environment]::NewLine
 foreach ($requiredTable in @(
-    "llm_space", "llm_event", "llm_record", "llm_record_source", "llm_entity", "llm_edge",
-    "llm_candidate", "llm_habit", "llm_habit_signal", "llm_learning_job",
-    "llm_index", "llm_index_entry", "llm_retrieval_profile", "llm_retrieval_trace", "llm_retrieval_hit", "llm_context_pack",
-    "llm_implementation_profile", "llm_provider_binding", "llm_policy",
-    "llm_audit_log", "llm_eval_run", "llm_outbox_event"
+    "llm_space", "llm_event", "llm_record", "llm_record_source",
+    "llm_candidate", "llm_habit",
+    "llm_retrieval_trace", "llm_retrieval_hit", "llm_context_pack",
+    "llm_index", "llm_retrieval_profile",
+    "llm_implementation_profile", "llm_provider_binding",
+    "llm_eval_run", "llm_audit_log", "llm_outbox_event"
 )) {
     if (!$allSchemaText.Contains("table: $requiredTable")) {
         throw "Schema registry missing required table: $requiredTable"
