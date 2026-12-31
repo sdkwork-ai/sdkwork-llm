@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:766967d556a8c4d9a7b2f1e43b0ee44510985f1870f94929116ff2402c1f95fa",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-llm-sdk",
+  "sdkName": "sdkwork-llm-sdk",
+  "title": "SDKWork LLM Open API SDK",
+  "sdkOwner": "sdkwork-llm",
+  "apiAuthority": "sdkwork-llm-open-api",
+  "apiPrefix": "/llm/v3/api",
+  "surface": "open-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "api-key"
+  ],
+  "primaryClient": "SdkworkLlmOpenClient",
+  "packageName": "@sdkwork/llm-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/llm-sdk",
+      "transportPackageName": "sdkwork-llm-sdk-generated-typescript",
+      "workspace": "sdkwork-llm-sdk-typescript",
+      "generatedOutput": "sdkwork-llm-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-llm-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/llm-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "llm.candidates",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "candidates.list",
+          "callPath": "llm.candidates.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/candidates",
+          "auth": "api-key",
+          "summary": ""
+        },
+        {
+          "operationId": "candidates.retrieve",
+          "callPath": "llm.candidates.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/candidates/{candidateId}",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.capabilities",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "capabilities.retrieve",
+          "callPath": "llm.capabilities.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/capabilities",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.contextPacks",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "contextPacks.create",
+          "callPath": "llm.contextPacks.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/llm/v3/api/llm/context_packs",
+          "auth": "api-key",
+          "summary": ""
+        },
+        {
+          "operationId": "contextPacks.retrieve",
+          "callPath": "llm.contextPacks.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/context_packs/{contextPackId}",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.events",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "events.create",
+          "callPath": "llm.events.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/llm/v3/api/llm/events",
+          "auth": "api-key",
+          "summary": ""
+        },
+        {
+          "operationId": "events.retrieve",
+          "callPath": "llm.events.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/events/{eventId}",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.extractions",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "extractions.create",
+          "callPath": "llm.extractions.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/llm/v3/api/llm/extractions",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.feedback",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "feedback.create",
+          "callPath": "llm.feedback.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/llm/v3/api/llm/feedback",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.providerHealth",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "providerHealth.retrieve",
+          "callPath": "llm.providerHealth.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/provider_health",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.records",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "records.list",
+          "callPath": "llm.records.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/records",
+          "auth": "api-key",
+          "summary": ""
+        },
+        {
+          "operationId": "records.create",
+          "callPath": "llm.records.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/llm/v3/api/llm/records",
+          "auth": "api-key",
+          "summary": ""
+        },
+        {
+          "operationId": "records.retrieve",
+          "callPath": "llm.records.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/records/{recordId}",
+          "auth": "api-key",
+          "summary": ""
+        },
+        {
+          "operationId": "records.update",
+          "callPath": "llm.records.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/llm/v3/api/llm/records/{recordId}",
+          "auth": "api-key",
+          "summary": ""
+        },
+        {
+          "operationId": "records.delete",
+          "callPath": "llm.records.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/llm/v3/api/llm/records/{recordId}",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.retrievals",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "retrievals.create",
+          "callPath": "llm.retrievals.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/llm/v3/api/llm/retrievals",
+          "auth": "api-key",
+          "summary": ""
+        },
+        {
+          "operationId": "retrievals.retrieve",
+          "callPath": "llm.retrievals.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/llm/v3/api/llm/retrievals/{retrievalId}",
+          "auth": "api-key",
+          "summary": ""
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/llm-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-llm-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "powershell -ExecutionPolicy Bypass -File tools/verify_phase1.ps1"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

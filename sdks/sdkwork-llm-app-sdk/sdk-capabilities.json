@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:4ffe9e2e6c7ba583f692a74158e24a05b0217368756501b44dba7fa67781848c",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-llm-app-sdk",
+  "sdkName": "sdkwork-llm-app-sdk",
+  "title": "SDKWork LLM App API SDK",
+  "sdkOwner": "sdkwork-llm",
+  "apiAuthority": "sdkwork-llm.app",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": "SdkworkLlmAppClient",
+  "packageName": "@sdkwork/llm-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/llm-app-sdk",
+      "transportPackageName": "sdkwork-llm-app-sdk-generated-typescript",
+      "workspace": "sdkwork-llm-app-sdk-typescript",
+      "generatedOutput": "sdkwork-llm-app-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-llm-app-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/llm-app-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "llm.candidates",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "candidates.list",
+          "callPath": "llm.candidates.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/candidates",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "candidates.retrieve",
+          "callPath": "llm.candidates.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/candidates/{candidateId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "candidates.approve",
+          "callPath": "llm.candidates.approve",
+          "action": "approve",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/candidates/{candidateId}/approve",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "candidates.reject",
+          "callPath": "llm.candidates.reject",
+          "action": "reject",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/candidates/{candidateId}/reject",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.contextPacks",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "contextPacks.create",
+          "callPath": "llm.contextPacks.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/context_packs",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "contextPacks.retrieve",
+          "callPath": "llm.contextPacks.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/context_packs/{contextPackId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.events",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "events.create",
+          "callPath": "llm.events.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/events",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "events.retrieve",
+          "callPath": "llm.events.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/events/{eventId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.exportJobs",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "exportJobs.create",
+          "callPath": "llm.exportJobs.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/export_jobs",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "exportJobs.retrieve",
+          "callPath": "llm.exportJobs.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/export_jobs/{exportJobId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.extractions",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "extractions.create",
+          "callPath": "llm.extractions.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/extractions",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.feedback",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "feedback.create",
+          "callPath": "llm.feedback.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/feedback",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.forgetRequests",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "forgetRequests.create",
+          "callPath": "llm.forgetRequests.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/forget_requests",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "forgetRequests.retrieve",
+          "callPath": "llm.forgetRequests.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/forget_requests/{forgetRequestId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.habits",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "habits.list",
+          "callPath": "llm.habits.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/habits",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "habits.retrieve",
+          "callPath": "llm.habits.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/habits/{habitId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "habits.update",
+          "callPath": "llm.habits.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/llm/habits/{habitId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "habits.confirm",
+          "callPath": "llm.habits.confirm",
+          "action": "confirm",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/habits/{habitId}/confirm",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "habits.reject",
+          "callPath": "llm.habits.reject",
+          "action": "reject",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/habits/{habitId}/reject",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.learningSettings",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "learningSettings.retrieve",
+          "callPath": "llm.learningSettings.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/learning_settings",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "learningSettings.update",
+          "callPath": "llm.learningSettings.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/llm/learning_settings",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.records",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "records.list",
+          "callPath": "llm.records.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/records",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "records.create",
+          "callPath": "llm.records.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/records",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "records.retrieve",
+          "callPath": "llm.records.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/records/{recordId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "records.update",
+          "callPath": "llm.records.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/llm/records/{recordId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "records.delete",
+          "callPath": "llm.records.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/llm/records/{recordId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.records.sources",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "records.sources.list",
+          "callPath": "llm.records.sources.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/records/{recordId}/sources",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.retrievals",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "retrievals.create",
+          "callPath": "llm.retrievals.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/retrievals",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "retrievals.retrieve",
+          "callPath": "llm.retrievals.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/retrievals/{retrievalId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.spaces",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "spaces.list",
+          "callPath": "llm.spaces.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/spaces",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "spaces.create",
+          "callPath": "llm.spaces.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/llm/spaces",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "spaces.retrieve",
+          "callPath": "llm.spaces.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/llm/spaces/{spaceId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "spaces.update",
+          "callPath": "llm.spaces.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/llm/spaces/{spaceId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "workspace": "sdkwork-iam-app-sdk",
+      "role": "appbase-identity-and-session-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-iam-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/iam-app-sdk",
+        "rust": "sdkwork-iam-app-sdk",
+        "java": "com.sdkwork:sdkwork-iam-app-sdk",
+        "python": "sdkwork-iam-app-sdk",
+        "go": "github.com/sdkwork/sdkwork-iam-app-sdk"
+      }
+    },
+    {
+      "workspace": "sdkwork-drive-app-sdk",
+      "role": "drive-memory-export-import-capability",
+      "required": false,
+      "apiAuthority": "sdkwork-drive.app",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/drive-app-sdk",
+        "rust": "sdkwork-drive-app-sdk",
+        "java": "com.sdkwork:sdkwork-drive-app-sdk",
+        "python": "sdkwork-drive-app-sdk",
+        "go": "github.com/sdkwork/sdkwork-drive-app-sdk"
+      }
+    },
+    {
+      "workspace": "sdkwork-knowledgebase-app-sdk",
+      "role": "knowledgebase-context-composition-capability",
+      "required": false,
+      "apiAuthority": "sdkwork-knowledgebase.app",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/knowledgebase-app-sdk",
+        "rust": "sdkwork-knowledgebase-app-sdk",
+        "java": "com.sdkwork:sdkwork-knowledgebase-app-sdk",
+        "python": "sdkwork-knowledgebase-app-sdk",
+        "go": "github.com/sdkwork/sdkwork-knowledgebase-app-sdk"
+      }
+    }
+  ],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/llm-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-llm-app-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "powershell -ExecutionPolicy Bypass -File tools/verify_phase1.ps1"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

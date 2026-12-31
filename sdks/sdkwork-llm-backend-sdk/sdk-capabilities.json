@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:7aeac870b57a8730c31b8e515e4a4b4ac1a43e88f5e94e1504199be0eacc370a",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-llm-backend-sdk",
+  "sdkName": "sdkwork-llm-backend-sdk",
+  "title": "SDKWork LLM Backend API SDK",
+  "sdkOwner": "sdkwork-llm",
+  "apiAuthority": "sdkwork-llm.backend",
+  "apiPrefix": "/backend/v3/api",
+  "surface": "backend-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": "SdkworkLlmBackendClient",
+  "packageName": "@sdkwork/llm-backend-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/llm-backend-sdk",
+      "transportPackageName": "sdkwork-llm-backend-sdk-generated-typescript",
+      "workspace": "sdkwork-llm-backend-sdk-typescript",
+      "generatedOutput": "sdkwork-llm-backend-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-llm-backend-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/llm-backend-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "llm.auditLogs",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "auditLogs.list",
+          "callPath": "llm.auditLogs.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/audit_logs",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.candidates",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "candidates.list",
+          "callPath": "llm.candidates.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/candidates",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "candidates.approve",
+          "callPath": "llm.candidates.approve",
+          "action": "approve",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/candidates/{candidateId}/approve",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "candidates.reject",
+          "callPath": "llm.candidates.reject",
+          "action": "reject",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/candidates/{candidateId}/reject",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.consolidationJobs",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "consolidationJobs.create",
+          "callPath": "llm.consolidationJobs.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/consolidation_jobs",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.evalRuns",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "evalRuns.list",
+          "callPath": "llm.evalRuns.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/eval_runs",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "evalRuns.create",
+          "callPath": "llm.evalRuns.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/eval_runs",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "evalRuns.retrieve",
+          "callPath": "llm.evalRuns.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/eval_runs/{evalRunId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.events",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "events.list",
+          "callPath": "llm.events.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/events",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "events.retrieve",
+          "callPath": "llm.events.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/events/{eventId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.extractionJobs",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "extractionJobs.create",
+          "callPath": "llm.extractionJobs.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/extraction_jobs",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "extractionJobs.retrieve",
+          "callPath": "llm.extractionJobs.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/extraction_jobs/{jobId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.implementationProfiles",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "implementationProfiles.list",
+          "callPath": "llm.implementationProfiles.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/implementation_profiles",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "implementationProfiles.create",
+          "callPath": "llm.implementationProfiles.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/implementation_profiles",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "implementationProfiles.retrieve",
+          "callPath": "llm.implementationProfiles.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/implementation_profiles/{implementationProfileId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "implementationProfiles.update",
+          "callPath": "llm.implementationProfiles.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/llm/implementation_profiles/{implementationProfileId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.indexes",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "indexes.list",
+          "callPath": "llm.indexes.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/indexes",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "indexes.create",
+          "callPath": "llm.indexes.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/indexes",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "indexes.retrieve",
+          "callPath": "llm.indexes.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/indexes/{indexId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "indexes.update",
+          "callPath": "llm.indexes.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/llm/indexes/{indexId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "indexes.rebuild",
+          "callPath": "llm.indexes.rebuild",
+          "action": "rebuild",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/indexes/{indexId}/rebuild",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.migrationJobs",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "migrationJobs.create",
+          "callPath": "llm.migrationJobs.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/migration_jobs",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "migrationJobs.retrieve",
+          "callPath": "llm.migrationJobs.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/migration_jobs/{migrationJobId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.providerBindings",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "providerBindings.list",
+          "callPath": "llm.providerBindings.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/provider_bindings",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "providerBindings.create",
+          "callPath": "llm.providerBindings.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/provider_bindings",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "providerBindings.update",
+          "callPath": "llm.providerBindings.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/llm/provider_bindings/{providerBindingId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.providerHealth",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "providerHealth.retrieve",
+          "callPath": "llm.providerHealth.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/provider_health",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.records",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "records.list",
+          "callPath": "llm.records.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/records",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "records.retrieve",
+          "callPath": "llm.records.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/records/{recordId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "records.update",
+          "callPath": "llm.records.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/llm/records/{recordId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "records.supersede",
+          "callPath": "llm.records.supersede",
+          "action": "supersede",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/records/{recordId}/supersede",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.retentionJobs",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "retentionJobs.create",
+          "callPath": "llm.retentionJobs.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/retention_jobs",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.retrievalProfiles",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "retrievalProfiles.list",
+          "callPath": "llm.retrievalProfiles.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/retrieval_profiles",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "retrievalProfiles.create",
+          "callPath": "llm.retrievalProfiles.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/llm/retrieval_profiles",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "retrievalProfiles.retrieve",
+          "callPath": "llm.retrievalProfiles.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/retrieval_profiles/{profileId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "retrievalProfiles.update",
+          "callPath": "llm.retrievalProfiles.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/llm/retrieval_profiles/{profileId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.retrievalTraces",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "retrievalTraces.list",
+          "callPath": "llm.retrievalTraces.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/retrieval_traces",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "retrievalTraces.retrieve",
+          "callPath": "llm.retrievalTraces.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/retrieval_traces/{traceId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "llm.spaces",
+      "tag": "llm",
+      "operations": [
+        {
+          "operationId": "spaces.list",
+          "callPath": "llm.spaces.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/spaces",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "spaces.retrieve",
+          "callPath": "llm.spaces.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/llm/spaces/{spaceId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "spaces.update",
+          "callPath": "llm.spaces.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/llm/spaces/{spaceId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "workspace": "sdkwork-iam-backend-sdk",
+      "role": "appbase-backend-management-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-iam-backend-api",
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/iam-backend-sdk",
+        "rust": "sdkwork-iam-backend-sdk",
+        "java": "com.sdkwork:sdkwork-iam-backend-sdk",
+        "python": "sdkwork-iam-backend-sdk",
+        "go": "github.com/sdkwork/sdkwork-iam-backend-sdk"
+      }
+    },
+    {
+      "workspace": "sdkwork-drive-backend-sdk",
+      "role": "drive-backend-memory-export-and-retention-capability",
+      "required": false,
+      "apiAuthority": "sdkwork-drive.backend",
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/drive-backend-sdk",
+        "rust": "sdkwork-drive-backend-sdk",
+        "java": "com.sdkwork:sdkwork-drive-backend-sdk",
+        "python": "sdkwork-drive-backend-sdk",
+        "go": "github.com/sdkwork/sdkwork-drive-backend-sdk"
+      }
+    },
+    {
+      "workspace": "sdkwork-knowledgebase-backend-sdk",
+      "role": "knowledgebase-backend-index-and-eval-capability",
+      "required": false,
+      "apiAuthority": "sdkwork-knowledgebase.backend",
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/knowledgebase-backend-sdk",
+        "rust": "sdkwork-knowledgebase-backend-sdk",
+        "java": "com.sdkwork:sdkwork-knowledgebase-backend-sdk",
+        "python": "sdkwork-knowledgebase-backend-sdk",
+        "go": "github.com/sdkwork/sdkwork-knowledgebase-backend-sdk"
+      }
+    }
+  ],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/llm-backend-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-llm-backend-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "powershell -ExecutionPolicy Bypass -File tools/verify_phase1.ps1"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
